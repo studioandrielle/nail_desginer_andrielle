@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Catálogo Atualizado — Studio Andri</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0b0d">
+
+<style>
+/* -------------------- SPLASH (ESTILO NETFLIX) -------------------- */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: #050506; /* quase preto para combinar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 1;
+}
+#splash .logo-wrap {
+  pointer-events: auto;
+  text-align:center;
+}
+#splash img {
+  width: 320px;
+  max-width: 80%;
+  opacity: 0;
+  transform: scale(0.92);
+  animation: splashIn 1.2s ease forwards 0.15s;
+}
+@keyframes splashIn {
+  0% { opacity: 0; transform: scale(0.86); filter: blur(6px); }
+  60% { opacity: 1; transform: scale(1.02); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+#splash.fade-out { animation: splashFadeOut 0.9s ease forwards; }
+@keyframes splashFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+/* small glow under logo to match page colors */
+#splash .glow {
+  width: 460px;
+  height: 120px;
+  margin: 20px auto 0;
+  border-radius: 80px;
+  filter: blur(28px);
+  background: radial-gradient(closest-side, rgba(168,85,247,0.18), rgba(192,132,252,0.06));
+  opacity: 0.9;
+}
+
+/* -------------------- TEMA E LAYOUT (Seu código original mantido) -------------------- */
+
+:root{
+  --bg:#070708;            /* quase preto */
+  --card:#111215;          /* card dark */
+  --muted:#9aa0a6;
+  --accent:#A855F7;        /* neon roxo */
+  --accent-2:#C084FC;      /* secundário */
+  --glass: rgba(255,255,255,0.04);
+  --radius:18px;
+  --max-width:1100px;
+  --btn-radius:999px;
+}
+
+/* Reset básico */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Montserrat", sans-serif;
+  background:linear-gradient(180deg,var(--bg),#0b0b10 120%);
+  color:#e9eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+
+/* container */
+.container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+/* TOP HERO */
+.hero{
+  min-height:72vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:56px 20px;
+  position:relative;
+  text-align:center;
+  opacity:0;
+  transition:opacity .6s ease;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(600px 200px at 10% 10%, rgba(168,85,247,0.08), transparent 8%),
+              radial-gradient(500px 160px at 90% 80%, rgba(192,132,252,0.05), transparent 8%);
+  pointer-events:none;
+}
+.heading-small{
+  letter-spacing:6px;
+  font-weight:500;
+  font-size:16px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+.title{
+  font-family:"Playfair Display", serif;
+  font-weight:900;
+  font-size:clamp(40px, 8vw, 72px);
+  margin-bottom:18px;
+  color:linear-gradient(90deg,var(--accent),var(--accent-2));
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* CTA */
+.cta{
+  display:inline-flex;
+  gap:12px;
+  align-items:center;
+  padding:12px 36px;
+  border-radius:var(--btn-radius);
+  border:1px solid rgba(168,85,247,0.22);
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  color:var(--accent-2);
+  font-weight:600;
+  cursor:pointer;
+  box-shadow: 0 6px 30px rgba(168,85,247,0.06), inset 0 0 12px rgba(168,85,247,0.02);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.cta:hover{ transform:translateY(-6px); box-shadow:0 12px 40px rgba(168,85,247,0.12);}
+.cta .dot{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 12px rgba(168,85,247,0.9);
+}
+
+/* Grid sections */
+/* Início: ocultas. Elas só serão exibidas após o clique em "CONFIRA" */
+.section{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+  border-radius:var(--radius);
+  padding:32px;
+  margin:28px auto;
+  max-width:var(--max-width);
+  box-shadow: 0 8px 40px rgba(2,4,8,0.6);
+  border: 1px solid rgba(255,255,255,0.02);
+  display: none; /* ocultas por padrão */
+}
+
+/* Sobre mim layout */
+.sobre-wrapper{
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap:30px;
+  align-items:center;
+}
+.text-block h2{
+  font-family:"Playfair Display", serif;
+  font-size:34px;
+  color:#fff;
+  margin-bottom:14px;
+}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:18px;
+  border-radius:12px;
+  font-size:16px;
+  text-align:left;
+  margin-bottom:12px;
+  box-shadow: 0 6px 18px rgba(2,4,8,0.6);
+  color:var(--muted);
+  border:1px solid rgba(255,255,255,0.02);
+}
+.contatos p{font-size:16px; color:var(--muted); display:flex; gap:10px; align-items:center}
+.icon{width:20px;height:20px;opacity:.9}
+
+/* phone mockup */
+.iphone{
+  width:360px;height:720px;border-radius:34px;padding:18px;background:#000;box-shadow:0 30px 70px rgba(0,0,0,0.6);position:relative;
+}
+.screen{ width:100%;height:100%;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#111,#0c0c0e)}
+.screen img{ width:100%;height:100%;object-fit:cover;display:block; }
+
+/* Services (alongamentos, banho, blindagem, esmaltação) */
+.service-inner{ max-width:1100px;margin:0 auto;padding:6px 10px;}
+.along-title{ font-family:"Playfair Display"; font-size:34px; color: #fff; margin-bottom:10px; }
+.along-row{ display:grid; grid-template-columns: 1fr 340px; gap:28px; align-items:start; }
+.along-text{ color:var(--muted); font-size:16px; text-align:left; }
+.along-image{ border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#0f0f12,#161617); box-shadow: 0 14px 30px rgba(0,0,0,0.6); }
+.along-image img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* price style */
+.preco-along{ margin-top:18px; font-family:"Playfair Display", serif; font-size:36px; color:var(--accent-2); font-weight:900; }
+
+/* payment + atendimentos */
+.payment-row{ display:flex; gap:20px; justify-content:center; align-items:center; margin-top:12px; }
+.payment-item{ background: linear-gradient(180deg, rgba(168,85,247,0.06), rgba(192,132,252,0.02)); padding:14px 20px; border-radius:12px; font-weight:700; color:#fff; box-shadow: 0 8px 20px rgba(168,85,247,0.04); }
+
+/* footer style-like */
+.actions{ display:flex; gap:12px; justify-content:center; margin-top:22px; flex-wrap:wrap; }
+.btn-contact{ background:var(--accent); color:#0b0b0d; padding:12px 18px; border-radius:999px; font-weight:700; box-shadow:0 12px 40px rgba(168,85,247,0.16); text-decoration:none; display:inline-flex; gap:10px; align-items:center; }
+.btn-ghost{ border:1px solid rgba(255,255,255,0.04); padding:10px 16px; border-radius:999px; color:var(--muted); text-decoration:none; display:inline-flex; gap:10px; align-items:center; }
+
+/* responsive adjustments */
+@media (max-width:980px){
+  .sobre-wrapper{ grid-template-columns: 1fr; }
+  .along-row{ grid-template-columns: 1fr; }
+  .iphone{ width:300px; height:620px; }
+  .screen{ border-radius:14px; }
+  .along-title{ font-size:28px; }
+}
+@media (max-width:480px){
+  .container{ padding:18px; }
+  .cta{ padding:10px 22px; font-size:15px; }
+  .title{ font-size:36px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash" role="dialog" aria-label="Tela de abertura">
+  <div class="logo-wrap" aria-hidden="false">
+    <img src="logo.png" alt="Logo Andrielle Telles — Nails Designer">
+    <div class="glow" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<main class="hero" id="hero" aria-hidden="true">
+  <div class="container">
+    <div class="heading-small">CATÁLOGO</div>
+    <h1 class="title">ATUALIZADO</h1>
+
+    <div style="margin-top:18px;">
+      <button class="cta" id="btnConfirma" aria-label="Mostrar catálogo">
+        <span class="dot" aria-hidden="true"></span>
+        <span>CONFIRA</span>
+      </button>
+    </div>
+
+    <div style="margin-top:20px;color:var(--muted);">Clique em <strong>CONFIRA</strong> para visualizar todos os serviços</div>
+  </div>
+</main>
+
+<!-- SOBRE MIM -->
+<section class="section" id="sobre-mim" aria-hidden="true">
+  <div class="container sobre-wrapper">
+    <div class="text-block">
+      <h2>Deixa-me apresentar um pouco <br><span style="font-size:0.85em;color:var(--muted)">SOBRE MIM</span></h2>
+
+      <div class="card">Andrielle, 22 anos — Nail designer há 3 anos</div>
+      <div class="card">Apaixonada em realizar transformações</div>
+      <div class="card">Pronta pra te deixar ainda mais maravilhosa</div>
+
+      <div class="contatos" style="margin-top:8px;">
+        <p>
+          <!-- Instagram icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="#A3A3A8" stroke-width="1.2"/>
+            <circle cx="12" cy="12" r="4" stroke="#A3A3A8" stroke-width="1.2"/>
+            <circle cx="17" cy="7" r="1.2" fill="#A3A3A8"/>
+          </svg>
+          Instagram:
+          <a href="https://instagram.com/Studio_andritelles" target="_blank" rel="noopener" class="btn-ghost" style="margin-left:8px;">@Studio_andritelles</a>
+        </p>
+
+        <p>
+          <!-- WhatsApp icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="#A3A3A8" aria-hidden="true">
+            <path d="M2 21l1.3-4.7A9 9 0 1112 21a9.1 9.1 0 01-4.2-1z"/>
+            <path fill="#0b0b0d" d="M17.4 14.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.1-.3.2-.6 0-.3-.2-1.2-.4-2.3-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5a.6.6 0 000-.6c-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.5-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.3 4.7.7.3 1.2.5 1.6.6.7.2 1.3.2 1.7.1.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4 0-.1-.2-.2-.4-.3"/>
+          </svg>
+          WhatsApp:
+          <a href="https://wa.me/55996452642" target="_blank" rel="noopener" class="btn-ghost" style="margin-left:8px;">(55) 99645-2642</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="phone-wrap" aria-hidden="false">
+      <div class="iphone" role="img" aria-label="Mockup com foto da profissional">
+        <div class="screen">
+          <img src="nega.jpg" alt="Foto da profissional" id="profImage">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALONGAMENTOS -->
+<section class="section" id="alongamentos" aria-hidden="true">
+  <div class="service-inner">
+    <div class="along-title">Alongamentos</div>
+
+    <div class="along-row">
+      <div class="along-text">
+        ❤ ❤<br><br>
+        Os alongamentos oferecem durabilidade, resistência e praticidade, ajudando quem tem unhas frágeis ou dificuldade para que cresçam. Aumentando a autoestima.
+        <div class="durabilidade">Durabilidade de 15 a 20 dias</div>
+      </div>
+
+      <div class="along-image" aria-hidden="false" style="width:340px;height:420px;">
+        <img src="alongamento.jpg" alt="Imagem do serviço de alongamento" id="alongImg">
+      </div>
+    </div>
+
+    <div class="preco-along">R$ 130,00</div>
+  </div>
+</section>
+
+<!-- BANHO DE GEL -->
+<section class="section" id="banho-gel" aria-hidden="true" style="display:none;">
+  <div class="service-inner">
+    <div class="along-title">Banho de Gel</div>
+
+    <div class="along-row">
+      <div class="along-text">
+        O banho de gel fortalece as unhas naturais, deixando-as mais resistentes, niveladas e com aspecto impecável sem aumentar o tamanho.
+        <div class="durabilidade">Durabilidade média de 15 dias</div>
+      </div>
+
+      <div class="along-image" style="width:340px;height:340px;">
+        <img src="banhodegel.png" alt="Imagem de banho de gel" id="banhoImg">
+      </div>
+    </div>
+
+    <div class="preco-along">R$ 70,00</div>
+  </div>
+</section>
+
+<!-- BLINDAGEM -->
+<section class="section" id="blindagem" aria-hidden="true" style="display:none;">
+  <div class="service-inner">
+    <div class="along-title">Blindagem</div>
+
+    <div class="along-row">
+      <div class="along-text">
+        A blindagem é ideal para quem tem unhas fracas ou quebradiças, aplicando uma camada protetora que aumenta a resistência sem alterar o comprimento.
+        <div class="durabilidade">Durabilidade média de 20 dias</div>
+      </div>
+
+      <div class="along-image" style="width:340px;height:340px;">
+        <img src="brindagem.png" alt="Imagem de blindagem" id="blindImg">
+      </div>
+    </div>
+
+    <div class="preco-along">R$ 60,00</div>
+  </div>
+</section>
+
+<!-- ESMALTAÇÃO -->
+<section class="section" id="esmaltacao" aria-hidden="true" style="display:none;">
+  <div class="service-inner">
+    <div class="along-title">Esmaltação em Gel</div>
+
+    <div class="along-row">
+      <div class="along-text">
+        ❤ ❤ <br><br>
+        A esmaltação em gel serve para dar durabilidade, brilho e resistência às unhas, além de protegê-las contra quebras e lascas.
+        Ela cria uma camada protetora que pode durar até 20 dias, sendo ideal para quem busca unhas com aparência impecável por mais tempo.
+        <div class="durabilidade">Durabilidade média de 20 dias</div>
+      </div>
+
+      <div class="along-image" style="width:340px;height:240px;">
+        <img src="esmaltacao1.png" alt="Esmaltação em Gel" id="esmalteImg">
+      </div>
+    </div>
+
+    <div class="preco-along">R$ 50,00</div>
+  </div>
+</section>
+
+<!-- PAGAMENTOS -->
+<section class="section" id="pagamento" aria-hidden="true" style="display:none; text-align:center;">
+  <div class="service-inner">
+    <div class="along-title">Formas de Pagamento</div>
+
+    <div class="payment-row" role="list" aria-label="Formas de pagamento">
+      <div class="payment-item" role="listitem">💵 Dinheiro</div>
+      <div class="payment-item" role="listitem">💳 Cartão</div>
+      <div class="payment-item" role="listitem">⚡ Pix</div>
+    </div>
+  </div>
+</section>
+
+<!-- ATENDIMENTOS -->
+<section class="section" id="atendimentos" aria-hidden="true" style="display:none; text-align:center;">
+  <div class="service-inner">
+    <div class="along-title">Sobre os Atendimentos</div>
+
+    <p style="font-size:18px;font-weight:700;margin-top:18px;color:var(--muted);">
+      CADA TÉCNICA POSSUI UM TEMPO DIFERENTE DE APLICAÇÃO,
+      PODENDO LEVAR DE 1H30 A 2H.
+    </p>
+
+    <div class="actions">
+      <a class="btn-contact" href="https://wa.me/55996452642" target="_blank" rel="noopener">
+        💬 Marcar pelo WhatsApp
+      </a>
+      <a class="btn-ghost" href="https://instagram.com/Studio_andritelles" target="_blank" rel="noopener">
+        📸 Ver Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+/* comportamento: splash + revelar seções + tratar erro de imagens */
+(function(){
+  const splash = document.getElementById('splash');
+  const hero = document.getElementById('hero');
+  const btn = document.getElementById('btnConfirma');
+
+  const sections = {
+    sobre: document.getElementById('sobre-mim'),
+    along: document.getElementById('alongamentos'),
+    banho: document.getElementById('banho-gel'),
+    blind: document.getElementById('blindagem'),
+    esmal: document.getElementById('esmaltacao'),
+    pag: document.getElementById('pagamento'),
+    atend: document.getElementById('atendimentos')
+  };
+
+  // Tempo total do splash em ms (5s): mostrar por 5s então esconder
+  const SPLASH_DURATION = 5000;
+
+  // Quando a página carregar, manter o splash por SPLASH_DURATION e depois removê-lo
+  window.addEventListener('load', function(){
+    // garantir foco no splash (visualmente)
+    if(splash){
+      // depois de SPLASH_DURATION, aplicar fade-out e mostrar hero
+      setTimeout(function(){
+        // fade out adicionando classe
+        splash.classList.add('fade-out');
+
+        // remove do fluxo após animação de fade (coloque 1000ms por segurança)
+        setTimeout(function(){
+          if(splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 950);
+
+        // mostra o hero
+        if(hero){
+          hero.setAttribute('aria-hidden','false');
+          hero.style.opacity = '1';
+        }
+      }, SPLASH_DURATION);
+    } else {
+      // se não existir splash, apenas mostra o hero
+      if(hero){
+        hero.setAttribute('aria-hidden','false');
+        hero.style.opacity = '1';
+      }
+    }
+  });
+
+  // Ao clicar no botão, exibe todas as seções e rola para SOBRE MIM
+  btn.addEventListener('click', function(){
+    Object.values(sections).forEach(sec => {
+      if (sec) {
+        sec.style.display = 'block';
+        sec.setAttribute('aria-hidden','false');
+      }
+    });
+
+    // Rolar para sobre-mim suavemente
+    setTimeout(function(){
+      sections.sobre && sections.sobre.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 90);
+  });
+
+  // image error handling — substitui por fundo suave e texto alternativo
+  function safeImage(id, fallbackBg){
+    const img = document.getElementById(id);
+    if(!img) return;
+    img.addEventListener('error', function(){
+      console.warn('Erro carregando imagem:', id);
+      img.src = '';
+      img.alt = 'Imagem não disponível';
+      img.style.background = fallbackBg || '#1a1a1a';
+      img.style.display = 'block';
+      img.style.minHeight = '120px';
+    });
+  }
+
+  safeImage('profImage','#121212');
+  safeImage('alongImg','#121212');
+  safeImage('banhoImg','#111111');
+  safeImage('blindImg','#111111');
+  safeImage('esmalteImg','#111111');
+
+  // accessibility: Enter on CTA triggers click
+  btn.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') btn.click();
+  });
+
+})();
+</script>
+
+</body>
+</html>
